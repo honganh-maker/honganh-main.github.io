@@ -1899,8 +1899,10 @@
             button.replaceWith(player);
         }
 
-        if (window.location.hash === '#music') {
-            showSection('music');
+        const initialSectionId = window.location.hash.slice(1);
+        const initialSection = document.getElementById(initialSectionId);
+        if (initialSection && initialSection.classList.contains('content-section')) {
+            showSection(initialSectionId);
         }
 
 </script>
